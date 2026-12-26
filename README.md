@@ -33,7 +33,7 @@ Sistem koristi sledeće činjenice:
 - Nepoznate ili nepotvrđene alergije.
 - Kategorije proizvoda koje korisnik već koristi.
 
-Znanje je predstavljeno pomoću 28 dokumentovanih IF-THEN pravila.
+Znanje je predstavljeno pomoću **28 dokumentovanih IF-THEN pravila**.
 
 Svako pravilo sadrži uslov koji se proverava i zaključak koji se aktivira kada su uslovi ispunjeni.
 
@@ -68,22 +68,42 @@ Aplikacija omogućava:
 
 ## 6. Eksperimenti i evaluacija
 
-Za proveru ispravnosti sistema definisano je 25 testnih scenarija.
+Za proveru ispravnosti sistema definisano je **28 testnih scenarija**.
 
-Scenariji obuhvataju različite kombinacije tipova kože, simptoma, alergija, izlaganja suncu i nedovoljno poznatih informacija.
+Scenariji obuhvataju različite kombinacije tipova kože, simptoma, alergija, izlaganja suncu, postojećih proizvoda i nedovoljno poznatih informacija.
 
 Za svaki scenario definisana su očekivana aktivirana pravila. Dobijeni rezultati porede se sa očekivanim rezultatima kako bi se proverila ispravnost logike sistema.
 
-Pored standardnih scenarija, implementiran je i granični test za proveru ponašanja sistema u slučaju neispravnih ulaznih podataka.
-
 Evaluacija obuhvata:
+
 - Broj uspešno izvršenih testova.
 - Broj neuspešnih testova.
 - Poređenje očekivanih i stvarnih aktiviranih pravila.
-- Vreme izvršavanja testnih scenarija.
-- Proveru ponašanja sistema u graničnim slučajevima.
+- Pokrivenost baze pravila.
+- Konzistentnost rezultata pri ponovljenom izvršavanju.
+- Proveru ponašanja sistema u konfliktnim i graničnim slučajevima.
+- Obradu neispravnih ulaznih podataka.
 
-Rezultati eksperimenata prikazuju se u Streamlit aplikaciji.
+### Rezultati evaluacije
+
+Na osnovu izvršenih eksperimenata dobijeni su sledeći rezultati:
+
+| Metrika | Rezultat |
+|---|---:|
+| Ukupan broj testnih scenarija | 28 |
+| Uspešno obrađeni scenariji | 28/28 (100%) |
+| Poklapanje očekivanih i aktiviranih pravila | 28/28 (100%) |
+| Pokrivenost baze pravila | 28/28 (100%) |
+| Konzistentni scenariji pri ponovljenom izvršavanju | 28/28 (100%) |
+| Scenariji sa aktiviranim konfliktnim pravilima | 2 |
+
+Svaki od 28 scenarija izvršen je tri puta radi provere ponovljivosti rezultata. Svih 28 scenarija dalo je konzistentne rezultate.
+
+Dodatno je provereno ponašanje sistema sa neispravnim ulaznim podacima. Takav unos je prepoznat kao nevažeći, umesto da se tretira kao regularan rezultat analize.
+
+Eksperiment sa redosledom aktiviranih pravila poredi osnovni redosled i prikaz prema prioritetu. Ova provera ispituje način organizovanja i prikaza aktiviranih pravila; ne predstavlja poređenje dva različita algoritma zaključivanja. Mehanizam zaključivanja u oba slučaja ostaje Forward Chaining.
+
+Rezultati eksperimenata, tabele i grafikoni dostupni su u odeljku „Eksperimenti i rezultati“ Streamlit aplikacije.
 
 ## 7. Korišćene tehnologije i biblioteke
 
@@ -154,6 +174,8 @@ python -m unittest -v
 
 Testovi proveravaju osnovne funkcionalnosti sistema, uključujući obradu činjenica, aktiviranje pravila i ponašanje u različitim situacijama.
 
+U trenutnoj verziji projekta uspešno je izvršeno svih **15 automatskih testova**.
+
 ## 12. Struktura projekta
 
 ```text
@@ -166,7 +188,7 @@ CS360-SkinExpert/
 └── .gitignore
 ```
 
-Virtuelno okruženje `.venv` ne postavlja se na GitHub, već se koristi lokalno.
+Virtuelna okruženja `.venv` i `.venv_test` ne postavljaju se na GitHub, već se koriste lokalno.
 
 ## 13. Ograničenja i odgovorna upotreba
 
