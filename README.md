@@ -1,83 +1,52 @@
+# SkinExpert – Ekspertski sistem za formiranje osnovne nege kože
 
-# SkinExpert – Ekspertski sistem za negu kože
+## Opis
+SkinExpert je edukativni ekspertski sistem koji na osnovu tipa i stanja kože daje osnovne preporuke i predlog jutarnje i večernje rutine.
 
-## 1. Opis projekta
-
-SkinExpert je ekspertski sistem razvijen u Python-u koji na osnovu
-informacija o tipu i stanju kože daje preporuke za osnovnu negu lica.
-
-Sistem koristi bazu znanja i skup IF-THEN pravila za donošenje preporuka.
-
-## 2. Cilj projekta
-
-Cilj projekta je demonstracija primene veštačke inteligencije kroz
-ekspertski sistem koji analizira korisničke odgovore i formira
-personalizovanu osnovnu rutinu nege kože.
-
-## 3. Korišćene tehnologije
-
+## Tehnologije
 - Python
 - Streamlit
 - Pandas
 - Matplotlib
 - Git i GitHub
 
-## 4. Funkcionalnosti
+## Metod veštačke inteligencije
+Sistem koristi bazu znanja sa IF-THEN pravilima i zaključivanje unapred (Forward Chaining). Sistem prolazi kroz pravila i aktivira svako čiji je uslov ispunjen. Pravilo za SPF je univerzalno i daje preporuku svim korisnicima. Odgovor o trenutnom korišćenju SPF-a beleži naviku korisnika i ne utiče na aktiviranje pravila.
 
-- Unos podataka o tipu kože.
-- Analiza osetljivosti kože.
-- Provera prisustva akni i crvenila.
-- Preporuke za osnovnu negu.
+## Funkcionalnosti
+- Unos tipa kože i dodatnih karakteristika.
+- Prikaz aktiviranih pravila, preporuka i objašnjenja.
 - Formiranje jutarnje i večernje rutine.
-- Objašnjenje aktiviranih pravila.
 - Prikaz baze znanja.
-- Testiranje sistema na unapred definisanim primerima.
-- Grafički prikaz rezultata testiranja.
+- Testiranje na 15 scenarija.
+- Provera očekivanih i stvarnih aktiviranih pravila.
+- Merenje vremena izvršavanja i prikaz grafikona.
+- Provera neispravnog/graničnog unosa.
 
-## 5. Pokretanje projekta
-
-Potrebno je imati instaliran Python.
-
-Klonirati repozitorijum i otvoriti folder projekta.
-
-Napraviti virtuelno okruženje:
-
-```bash
-python -m venv .venv
-```
-
-Aktivirati okruženje u Windows PowerShell-u:
-
+## Pokretanje na Windows-u
 ```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
-```
-
-Instalirati potrebne biblioteke:
-
-```bash
 pip install -r requirements.txt
-```
-
-Pokrenuti aplikaciju:
-
-```bash
 streamlit run app.py
 ```
 
-## 6. Struktura projekta
+Ako je virtuelno okruženje već aktivirano, dovoljno je pokrenuti instalaciju biblioteka i aplikaciju.
 
-- app.py – glavni kod aplikacije.
-- requirements.txt – potrebne Python biblioteke.
-- README.md – dokumentacija projekta.
-- .gitignore – fajlovi koji se ne postavljaju na GitHub.
+## Testiranje
+```powershell
+python -m unittest -v
+```
 
-## 7. Ograničenja
+## Struktura
+- `app.py` – Streamlit aplikacija i baza pravila.
+- `test_app.py` – automatski testovi.
+- `requirements.txt` – Python zavisnosti.
+- `.gitignore` – izuzeti lokalni fajlovi.
 
-Sistem je edukativnog karaktera i ne predstavlja medicinsku
-dijagnozu niti zamenu za savet dermatologa.
+## Ograničenja
+Sistem je edukativan i ne predstavlja medicinsku dijagnozu niti zamenu za savet dermatologa. Preporuke su opšte i ograničene pravilima koja su ručno definisana.
 
-## 8. Upotreba AI alata
-
-ChatGPT je korišćen kao pomoć pri razvoju koda,
-organizaciji projekta, otklanjanju grešaka i razumevanju
-implementiranih funkcionalnosti.
+## Upotreba AI alata
+ChatGPT je korišćen kao pomoć pri planiranju, pisanju i proveri koda i dokumentacije. Autor projekta treba da razume i može da objasni sve implementirane funkcionalnosti.
