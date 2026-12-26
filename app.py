@@ -534,15 +534,15 @@ def testiraj_sistem():
         "13 Svi simptomi": {"R03", "R06", "R07", "R08", "R09", "R10", "R12", "R16", "R27"},
         "14 Masna i osetljiva": {"R02", "R06", "R10", "R12", "R27"},
         "15 Mešovita, akne i crvenilo": {"R04", "R07", "R08", "R10", "R12", "R27"},
-        "16 Alergija na parfeme": {"R05", "R10", "R12", "R18"},
-        "17 Alergija na lanolin": {"R03", "R10", "R12", "R19"},
-        "18 Alergija na aloe": {"R05", "R10", "R12", "R20"},
+        "16 Alergija na parfeme": {"R05", "R10", "R12", "R18", "R25"},
+        "17 Alergija na lanolin": {"R03", "R10", "R12", "R19", "R25"},
+        "18 Alergija na aloe": {"R05", "R10", "R12", "R20", "R25"},
         "19 Alergija na salicilnu": {"R02", "R07", "R10", "R12", "R21"},
-        "20 Visoko izlaganje suncu": {"R05", "R10", "R11", "R27"},
+        "20 Visoko izlaganje suncu": {"R05", "R10", "R11", "R25", "R27"},
         "21 Piling i osetljiva koža": {"R05", "R06", "R10", "R12", "R17", "R23", "R27"},
         "22 Crvenilo i piling": {"R05", "R08", "R10", "R12", "R17", "R24", "R27"},
         "23 Nepoznat tip kože": {"R01", "R10", "R12", "R25", "R27"},
-        "24 Nepoznate alergije": {"R05", "R10", "R12", "R26"},
+        "24 Nepoznate alergije": {"R05", "R10", "R12", "R25", "R26"},
         "25 Nepoznat tip i alergije": {"R01", "R10", "R12", "R25", "R26", "R28"}
     }
 
