@@ -1,36 +1,193 @@
-# SkinExpert – ekspertski sistem za osnovnu negu kože
+# SkinExpert – Ekspertski sistem za formiranje osnovne nege kože
 
-## Opis
-Python/Streamlit aplikacija koja koristi ručno definisanu bazu od 28 IF-THEN pravila za formiranje osnovne, nemedicinske rutine nege kože.
+## 1. Osnovne informacije
 
-## Činjenice
-Tip kože, osetljivost, akne, crvenilo, zatezanje, korišćenje SPF-a, nivo izlaganja suncu, poznate alergije, nepoznate alergije i postojeće kategorije proizvoda.
+- **Student:** Jovan Marijancic
+- **Broj indeksa:** 6494
+- **Predmet:** CS360 – Veštačka inteligencija
+- **Školska godina:** 2026/2027.
+- **Šifra teme:** CS360-P15
+- **Naziv projekta:** Ekspertski sistem za formiranje osnovne nege kože
+- **Tehnologije:** Python, Streamlit, Pandas, Matplotlib, Git i GitHub
 
-## Metod veštačke inteligencije
-Sistem koristi Forward Chaining: proverava uslove pravila nad unetim činjenicama i aktivira sva pravila čiji su uslovi ispunjeni. Konflikti se rešavaju prioritetima. Alergijska i bezbednosna pravila imaju najveći prioritet.
+## 2. Opis problema i cilj projekta
 
-## Funkcionalnosti
-- 28 dokumentovanih IF-THEN pravila
-- jutarnja i večernja rutina
-- upozorenja za alergije i nedovoljno informacija
-- postojeći proizvodi i nivo izlaganja suncu
-- prikaz aktiviranih pravila i objašnjenja
-- 25 testnih scenarija i granični test
-- CSV izvoz rezultata
+Cilj projekta je razvoj ekspertskog sistema koji na osnovu karakteristika kože, simptoma, poznatih alergija i postojećih proizvoda formira predlog osnovne jutarnje i večernje rutine nege kože.
 
-## Pokretanje
+Sistem koristi ručno definisanu bazu znanja i pravila zaključivanja kako bi na osnovu unetih činjenica generisao preporuke i upozorenja.
+
+Aplikacija je edukativnog karaktera i namenjena je prikazu primene metoda klasične veštačke inteligencije.
+
+## 3. Činjenice i reprezentacija znanja
+
+Sistem koristi sledeće činjenice:
+
+- Tip kože (masna, suva, mešovita, normalna ili nepoznata).
+- Osetljivost kože.
+- Prisustvo akni.
+- Prisustvo crvenila.
+- Osećaj zatezanja kože.
+- Korišćenje proizvoda sa SPF zaštitom.
+- Nivo izlaganja suncu.
+- Poznate alergije.
+- Nepoznate ili nepotvrđene alergije.
+- Kategorije proizvoda koje korisnik već koristi.
+
+Znanje je predstavljeno pomoću 28 dokumentovanih IF-THEN pravila.
+
+Svako pravilo sadrži uslov koji se proverava i zaključak koji se aktivira kada su uslovi ispunjeni.
+
+## 4. Metod veštačke inteligencije
+
+U projektu je implementiran metod **Forward Chaining (ulančavanje unapred)**.
+
+Sistem započinje sa činjenicama koje je korisnik uneo. Zatim proverava uslove definisanih pravila i aktivira sva pravila čiji su uslovi ispunjeni.
+
+Na osnovu aktiviranih pravila formiraju se preporuke, jutarnja i večernja rutina i upozorenja.
+
+Za rešavanje konflikata koristi se sistem prioriteta. Alergijska i bezbednosna pravila imaju najviši prioritet kako bi se potencijalno problematične preporuke posebno istakle.
+
+Sistem prikazuje aktivirana pravila i objašnjenja, što omogućava korisniku da razume kako je dobijen rezultat.
+
+## 5. Funkcionalnosti aplikacije
+
+Aplikacija omogućava:
+
+- Unos karakteristika i stanja kože.
+- Izbor poznatih alergija.
+- Evidenciju postojećih kategorija proizvoda.
+- Uzimanje u obzir nivoa izlaganja suncu.
+- Formiranje jutarnje rutine nege.
+- Formiranje večernje rutine nege.
+- Prikaz upozorenja i bezbednosnih ograničenja.
+- Obradu nedovoljnih ili nepoznatih informacija.
+- Prikaz aktiviranih pravila i objašnjenja zaključivanja.
+- Izvršavanje testnih scenarija.
+- Prikaz rezultata eksperimenata i grafikona.
+- Izvoz rezultata u CSV formatu.
+
+## 6. Eksperimenti i evaluacija
+
+Za proveru ispravnosti sistema definisano je 25 testnih scenarija.
+
+Scenariji obuhvataju različite kombinacije tipova kože, simptoma, alergija, izlaganja suncu i nedovoljno poznatih informacija.
+
+Za svaki scenario definisana su očekivana aktivirana pravila. Dobijeni rezultati porede se sa očekivanim rezultatima kako bi se proverila ispravnost logike sistema.
+
+Pored standardnih scenarija, implementiran je i granični test za proveru ponašanja sistema u slučaju neispravnih ulaznih podataka.
+
+Evaluacija obuhvata:
+- Broj uspešno izvršenih testova.
+- Broj neuspešnih testova.
+- Poređenje očekivanih i stvarnih aktiviranih pravila.
+- Vreme izvršavanja testnih scenarija.
+- Proveru ponašanja sistema u graničnim slučajevima.
+
+Rezultati eksperimenata prikazuju se u Streamlit aplikaciji.
+
+## 7. Korišćene tehnologije i biblioteke
+
+Projekat je realizovan korišćenjem sledećih tehnologija:
+
+- **Python 3.15.3** – programski jezik.
+- **Streamlit** – izrada korisničkog interfejsa.
+- **Pandas** – obrada i prikaz podataka.
+- **Matplotlib** – vizuelizacija rezultata eksperimenata.
+- **Unittest** – testiranje funkcionalnosti.
+- **Git i GitHub** – kontrola verzija i čuvanje izvornog koda.
+
+## 8. Virtuelno Python okruženje
+
+Projekat koristi virtuelno Python okruženje radi izolacije biblioteka i zavisnosti od ostalih Python projekata.
+
+Za kreiranje virtuelnog okruženja koristi se:
+
+```bash
+python -m venv .venv
+```
+
+Aktiviranje na Windows PowerShell-u:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Ako PowerShell blokira izvršavanje skripte, potrebno je pokrenuti:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+Zatim ponovo aktivirati okruženje:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Nakon aktiviranja okruženja, naziv `(.venv)` prikazuje se u terminalu.
+
+## 9. Instalacija zavisnosti
+
+Nakon aktiviranja virtuelnog okruženja, potrebno je instalirati biblioteke iz datoteke `requirements.txt`:
+
 ```bash
 python -m pip install -r requirements.txt
+```
+
+## 10. Pokretanje aplikacije
+
+U terminalu, iz glavnog direktorijuma projekta, pokrenuti:
+
+```bash
 python -m streamlit run app.py
 ```
 
-## Testiranje
+Nakon pokretanja, Streamlit otvara aplikaciju u internet pregledaču.
+
+## 11. Testiranje projekta
+
+Testiranje se pokreće sledećom komandom:
+
 ```bash
 python -m unittest -v
 ```
 
-## Ograničenja i odgovorna upotreba
-Sistem je edukativan i nije medicinski alat. Ne postavlja dijagnoze, ne preporučuje terapiju i ne zamenjuje dermatologa ili drugog zdravstvenog stručnjaka. Korisnik treba da proverava deklaracije proizvoda i poznate alergene.
+Testovi proveravaju osnovne funkcionalnosti sistema, uključujući obradu činjenica, aktiviranje pravila i ponašanje u različitim situacijama.
 
-## Korišćenje AI alata
-AI alat je korišćen kao pomoć pri razradi, pisanju i proveri programskog koda i dokumentacije. Autor treba da razume i može da objasni implementaciju, bazu pravila, Forward Chaining, prioritete i rezultate testiranja.
+## 12. Struktura projekta
+
+```text
+CS360-SkinExpert/
+│
+├── app.py
+├── test_app.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+Virtuelno okruženje `.venv` ne postavlja se na GitHub, već se koristi lokalno.
+
+## 13. Ograničenja i odgovorna upotreba
+
+SkinExpert je edukativni ekspertski sistem za formiranje osnovne rutine nege kože.
+
+Sistem ne postavlja medicinske dijagnoze, ne preporučuje terapiju i ne zamenjuje dermatologa ili drugog zdravstvenog stručnjaka.
+
+Preporuke su zasnovane na unapred definisanim pravilima i ograničenom skupu činjenica. Sistem ne može da obuhvati sve moguće karakteristike kože, reakcije i sastojke kozmetičkih proizvoda.
+
+Korisnik treba da proverava deklaracije proizvoda i prisustvo poznatih alergena.
+
+## 14. Korišćenje AI alata
+
+Generativni AI alat korišćen je kao pomoć pri razradi projekta, pisanju i proveri programskog koda, otklanjanju grešaka i pripremi dokumentacije.
+
+Implementacija je proveravana izvršavanjem aplikacije i testnih scenarija.
+
+Autor projekta odgovoran je za razumevanje i objašnjenje korišćenih metoda, baze znanja, pravila zaključivanja, prioriteta i rezultata testiranja.
+
+## 15. GitHub repozitorijum
+
+Izvorni kod projekta, dokumentacija i istorija izmena dostupni su na sledećoj adresi:
+
+[https://github.com/jovanmarijancic-cloud/CS360-SkinExpert](https://github.com/jovanmarijancic-cloud/CS360-SkinExpert)
