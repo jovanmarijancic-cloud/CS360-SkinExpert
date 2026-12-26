@@ -77,7 +77,7 @@ class SkinExpertTests(unittest.TestCase):
 
     def test_all_25_scenarios_return_results(self):
         df = testiraj_sistem()
-        self.assertEqual(len(df), 25)
+        self.assertEqual(len(df), 28)
         self.assertTrue((df["Provera"] == "Prošao").all())
 
 if __name__ == "__main__":

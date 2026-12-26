@@ -509,7 +509,14 @@ TESTNI_KORISNICI = [
     napravi_test("22 Crvenilo i piling", c=True, proizvodi=["Piling"]),
     napravi_test("23 Nepoznat tip kože", "Nisam siguran"),
     napravi_test("24 Nepoznate alergije", "Normalna", nepoznate=True),
-    napravi_test("25 Nepoznat tip i alergije", "Nisam siguran", nepoznate=True)
+    napravi_test("25 Nepoznat tip i alergije", "Nisam siguran", nepoznate=True),
+    napravi_test("26 Nisko izlaganje suncu", sunce="Nisko"),
+    napravi_test(
+        "27 Više postojećih proizvoda",
+        spf=True,
+        proizvodi=["Sredstvo za čišćenje", "Hidratantna krema", "SPF", "Piling"]
+    ),
+    napravi_test("28 Neprecizno navedena alergija", alergije=["Drugo/nisam siguran"])
 ]
 
 
@@ -543,7 +550,10 @@ def testiraj_sistem():
         "22 Crvenilo i piling": {"R05", "R08", "R10", "R12", "R17", "R24", "R27"},
         "23 Nepoznat tip kože": {"R01", "R10", "R12", "R25", "R27"},
         "24 Nepoznate alergije": {"R05", "R10", "R12", "R25", "R26"},
-        "25 Nepoznat tip i alergije": {"R01", "R10", "R12", "R25", "R26", "R28"}
+        "25 Nepoznat tip i alergije": {"R01", "R10", "R12", "R25", "R26", "R28"},
+        "26 Nisko izlaganje suncu": {"R05", "R10", "R13", "R25", "R27"},
+        "27 Više postojećih proizvoda": {"R05", "R10", "R12", "R14", "R15", "R16", "R17", "R25", "R27"},
+        "28 Neprecizno navedena alergija": {"R05", "R10", "R12", "R22", "R25"}
     }
 
     redovi = []
@@ -585,6 +595,66 @@ def testiraj_sistem():
         })
 
     return pd.DataFrame(redovi)
+
+
+def evaluiraj_sistem():
+    """Dodatne metrike: pokrivenost pravila, konzistentnost i poređenje prioriteta."""
+    sva_aktivirana = set()
+    redovi_poredjenja = []
+    konzistentni = 0
+    konfliktni = 0
+
+    for korisnik in TESTNI_KORISNICI:
+        p = {k: v for k, v in korisnik.items() if k != "ime"}
+        rezultat = analiziraj_kozu(p)
+        aktivna_imena = rezultat["aktivirana_pravila"]
+        aktivni_id = [x.split(" - ")[0] for x in aktivna_imena]
+        sva_aktivirana.update(aktivni_id)
+
+        # Strategija A: redosled pravila u bazi znanja.
+        redosled_baze = [r["id"] for r in BAZA_PRAVILA if r["id"] in aktivni_id]
+
+        # Strategija B: ista aktivirana pravila, sortirana po opadajućem prioritetu.
+        po_prioritetu = sorted(
+            [r for r in BAZA_PRAVILA if r["id"] in aktivni_id],
+            key=lambda r: (-r["prioritet"], r["id"])
+        )
+        redosled_prioriteta = [r["id"] for r in po_prioritetu]
+
+        redovi_poredjenja.append({
+            "Scenario": korisnik["ime"],
+            "Redosled baze": ", ".join(redosled_baze),
+            "Redosled po prioritetu": ", ".join(redosled_prioriteta),
+            "Promenjen redosled": "Da" if redosled_baze != redosled_prioriteta else "Ne",
+            "Najviši prioritet": po_prioritetu[0]["prioritet"] if po_prioritetu else "-"
+        })
+
+        # Ponovljena identična analiza mora dati identičan niz aktiviranih pravila.
+        ponovljeni = []
+        for _ in range(3):
+            ponovljeni.append(analiziraj_kozu(p)["aktivirana_pravila"])
+        if all(x == ponovljeni[0] for x in ponovljeni[1:]):
+            konzistentni += 1
+
+        if any(x in aktivni_id for x in ("R23", "R24")):
+            konfliktni += 1
+
+    df_testovi = testiraj_sistem()
+    broj_uspesnih = int((df_testovi["Provera"] == "Prošao").sum())
+    procenat = broj_uspesnih / len(df_testovi) * 100 if len(df_testovi) else 0
+    pokrivenost = len(sva_aktivirana) / len(BAZA_PRAVILA) * 100
+
+    return {
+        "broj_scenarija": len(df_testovi),
+        "uspesni": broj_uspesnih,
+        "procenat_uspesnosti": round(procenat, 2),
+        "aktivirana_pravila": len(sva_aktivirana),
+        "ukupno_pravila": len(BAZA_PRAVILA),
+        "pokrivenost": round(pokrivenost, 2),
+        "konzistentni": konzistentni,
+        "konfliktni": konfliktni,
+        "poredjenje": pd.DataFrame(redovi_poredjenja)
+    }
 
 
 def testiraj_neispravan_unos():
@@ -820,7 +890,7 @@ elif stranica == "Eksperimenti i rezultati":
     st.header("Eksperimenti i rezultati")
 
     st.write(
-        "Testiranje obuhvata 25 unapred definisanih scenarija, "
+        "Testiranje obuhvata 28 unapred definisanih scenarija, "
         "kombinacije činjenica, alergije i granične slučajeve."
     )
 
@@ -863,6 +933,40 @@ elif stranica == "Eksperimenti i rezultati":
         st.error(
             "Neki testovi nisu prošli; proveri nedostajuća i neočekivana pravila u tabeli."
         )
+
+    st.subheader("Metrike evaluacije")
+
+    evaluacija = evaluiraj_sistem()
+    e1, e2, e3, e4 = st.columns(4)
+    e1.metric("Tačnost prema očekivanim pravilima", f"{evaluacija['procenat_uspesnosti']}%")
+    e2.metric("Pokrivenost baze pravila", f"{evaluacija['aktivirana_pravila']}/{evaluacija['ukupno_pravila']}")
+    e3.metric("Konzistentni scenariji", f"{evaluacija['konzistentni']}/{evaluacija['broj_scenarija']}")
+    e4.metric("Konfliktni scenariji", evaluacija["konfliktni"])
+
+    st.write(
+        f"Sistem je aktivirao {evaluacija['aktivirana_pravila']} od "
+        f"{evaluacija['ukupno_pravila']} pravila ({evaluacija['pokrivenost']}% pokrivenosti). "
+        "Konzistentnost je proverena ponavljanjem svake identične analize tri puta."
+    )
+
+    st.subheader("Poređenje strategija rešavanja konflikata")
+    st.write(
+        "Obe strategije koriste isti Forward Chaining i aktiviraju ista pravila. "
+        "Razlikuju se samo u redosledu prikaza: osnovni redosled baze ili opadajući prioritet. "
+        "Prioritetna strategija prikazuje bezbednosna i alergijska pravila pre opštih preporuka."
+    )
+    st.dataframe(
+        evaluacija["poredjenje"],
+        use_container_width=True,
+        hide_index=True
+    )
+
+    broj_promena = int((evaluacija["poredjenje"]["Promenjen redosled"] == "Da").sum())
+    st.info(
+        f"Sortiranje po prioritetu promenilo je redosled aktiviranih pravila "
+        f"u {broj_promena} od {evaluacija['broj_scenarija']} scenarija. "
+        "Broj aktiviranih pravila ostaje isti; menja se njihov redosled i prioritet prikaza."
+    )
 
     st.subheader("Granični test")
 
@@ -944,7 +1048,7 @@ elif stranica == "O projektu":
     st.subheader("Eksperimenti")
 
     st.write(
-        "Definisano je 25 testnih scenarija, uključujući alergije, "
+        "Definisano je 28 testnih scenarija, uključujući alergije, "
         "kombinacije simptoma, nepoznate podatke i konfliktne slučajeve."
     )
 
